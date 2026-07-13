@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey Beautiful — A Love Story</title>
+<meta name="description" content="A cinematic, interactive love proposal — a private journey of memories, games, and one very important question.">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= LOADING SCREEN ================= -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-heart">
+    <svg viewBox="0 0 32 29" class="loader-heart-svg">
+      <path d="M16 29 C16 29 0 18.5 0 8.7 C0 3.4 4.2 0 8.6 0 C11.6 0 14.3 1.7 16 4.3 C17.7 1.7 20.4 0 23.4 0 C27.8 0 32 3.4 32 8.7 C32 18.5 16 29 16 29 Z"/>
+    </svg>
+  </div>
+  <p class="loader-text">loading our story<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+</div>
+
+<!-- ================= GLOBAL FX LAYERS ================= -->
+<div id="cursor-trail" aria-hidden="true"></div>
+<div id="mouse-glow" aria-hidden="true"></div>
+<canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+<!-- Scroll progress bar -->
+<div id="progress-bar" aria-hidden="true"><div id="progress-fill"></div></div>
+
+<!-- Music toggle -->
+<button id="music-toggle" aria-label="Toggle background music">
+  <span class="music-icon">♪</span>
+</button>
+<audio id="bg-music" src="music/love.mp3" loop preload="none"></audio>
+
+<!-- Side scroll dots -->
+<nav id="dot-nav" aria-label="Section navigation">
+  <a href="#hero" class="dot active" data-label="Hero"></a>
+  <a href="#memories" class="dot" data-label="Memories"></a>
+  <a href="#quiz" class="dot" data-label="Quiz"></a>
+  <a href="#game" class="dot" data-label="Game"></a>
+  <a href="#date" class="dot" data-label="The Ask"></a>
+  <a href="#timeline" class="dot" data-label="Timeline"></a>
+  <a href="#letter" class="dot" data-label="Letter"></a>
+  <a href="#before" class="dot" data-label="Before"></a>
+  <a href="#final" class="dot" data-label="Forever"></a>
+  <a href="#ending" class="dot" data-label="Ending"></a>
+</nav>
+
+<main>
+
+<!-- ================= SECTION 1 — HERO ================= -->
+<section id="hero" class="section full-screen">
+  <div class="hero-bg">
+    <div id="stars-layer"></div>
+    <div id="hearts-layer"></div>
+  </div>
+  <div class="hero-content" data-aos="fade-up">
+    <p class="eyebrow">a private little corner of the internet, just for you</p>
+    <h1 class="hero-title">Hey Beautiful <span class="heart-emoji">❤️</span></h1>
+    <p class="hero-sub">I made something special only for you...</p>
+    <button class="glow-btn" id="start-journey">
+      <span>Start the Journey</span>
+    </button>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">
+    <span></span>
+  </div>
+</section>
+
+<!-- ================= SECTION 2 — OUR MEMORIES ================= -->
+<section id="memories" class="section">
+  <div class="section-inner">
+    <p class="eyebrow" data-aos="fade-up">chapter one</p>
+    <h2 class="section-title" data-aos="fade-up">Our Memories</h2>
+    <p class="section-sub" data-aos="fade-up">Every picture, a tiny universe we built together.</p>
+
+    <div class="gallery" id="gallery">
+      <!-- 8 gallery items generated / hardcoded -->
+      <figure class="gallery-item" data-aos="zoom-in" data-index="0">
+        <img src="images/photo1.jpg" alt="The day it all began" loading="lazy" onerror="this.parentElement.classList.add('img-fallback')">
+        <div class="gallery-overlay"><span>The day it all began</span></div>
+      </figure>
+      <figure class="gallery-item" data-aos="zoom-in" data-index="1">
+        <img src="images/photo2.jpg" alt="That laugh I fell for" loading="lazy" onerror="this.parentElement.classList.add('img-fallback')">
+        <div class="gallery-overlay"><span>That laugh I fell for</span></div>
+      </figure>
+      <figure class="gallery-item" data-aos="zoom-in" data-index="2">
+        <img src="images/photo3.jpg" alt="Our first trip" loading="lazy" onerror="this.parentElement.classList.add('img-fallback')">
+        <div class="gallery-overlay"><span>Our first trip</span></div>
+      </figure>
+      <figure class="gallery-item" data-aos="zoom-in" data-index="3">
+        <img src="images/photo4.jpg" alt="Rainy day, warm hearts" loading="lazy" onerror="this.parentElement.classList.add('img-fallback')">
+        <div class="gallery-overlay"><span>Rainy day, warm hearts</span></div>
+      </figure>
+      <figure class="gallery-item" data-aos="zoom-in" data-index="4">
+        <img src="images/photo5.jpg" alt="Silly faces, better together" loading="lazy" onerror="this.parentElement.classList.add('img-fallback')">
+        <div class="gallery-overlay"><span>Silly faces, better together</span></div>
+      </figure>
+      <figure class="gallery-item" data-aos="zoom-in" data-index="5">
+        <img src="images/photo6.jpg" alt="That sunset in your eyes" loading="lazy" onerror="this.parentElement.classList.add('img-fallback')">
+        <div class="gallery-overlay"><span>That sunset in your eyes</span></div>
+      </figure>
+      <figure class="gallery-item" data-aos="zoom-in" data-index="6">
+        <img src="images/photo7.jpg" alt="Quiet Sunday mornings" loading="lazy" onerror="this.parentElement.classList.add('img-fallback')">
+        <div class="gallery-overlay"><span>Quiet Sunday mornings</span></div>
+      </figure>
+      <figure class="gallery-item" data-aos="zoom-in" data-index="7">
+        <img src="images/photo8.jpg" alt="Right here, right now" loading="lazy" onerror="this.parentElement.classList.add('img-fallback')">
+        <div class="gallery-overlay"><span>Right here, right now</span></div>
+      </figure>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button id="lightbox-close" aria-label="Close">✕</button>
+    <button id="lightbox-prev" aria-label="Previous image">‹</button>
+    <img id="lightbox-img" src="" alt="">
+    <p id="lightbox-caption"></p>
+    <button id="lightbox-next" aria-label="Next image">›</button>
+  </div>
+</section>
+
+<!-- ================= SECTION 3 — LOVE QUIZ ================= -->
+<section id="quiz" class="section">
+  <div class="section-inner narrow">
+    <p class="eyebrow" data-aos="fade-up">chapter two</p>
+    <h2 class="section-title" data-aos="fade-up">Let's see how well you know me 😏</h2>
+    <p class="section-sub" data-aos="fade-up">Pick an answer. I'll know if you're guessing.</p>
+
+    <div class="quiz-wrap" data-aos="fade-up">
+      <div class="quiz-progress"><div class="quiz-progress-fill" id="quiz-progress-fill"></div></div>
+      <div id="quiz-card" class="quiz-card">
+        <!-- injected by JS -->
+      </div>
+      <p id="quiz-score" class="quiz-score">Hearts collected: <span id="quiz-score-num">0</span> ❤️</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 4 — MINI GAME ================= -->
+<section id="game" class="section">
+  <div class="section-inner">
+    <p class="eyebrow" data-aos="fade-up">chapter three</p>
+    <h2 class="section-title" data-aos="fade-up">Catch My Heart <span class="no-italic">❤️</span></h2>
+    <p class="section-sub" data-aos="fade-up">Click it 10 times. It won't make this easy for you.</p>
+
+    <div class="game-wrap" data-aos="fade-up">
+      <div class="game-hud">
+        <span>Score: <strong id="game-score">0</strong> / 10</span>
+        <button id="game-start" class="glow-btn small">Start Game</button>
+      </div>
+      <div id="game-field" class="game-field">
+        <button id="game-heart" class="game-heart" aria-label="Catch the heart">❤️</button>
+        <p id="game-taunt" class="game-taunt"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 5 — DATE CHALLENGE ================= -->
+<section id="date" class="section">
+  <div class="section-inner narrow center">
+    <div class="glass-card date-card" data-aos="zoom-in">
+      <p class="eyebrow">chapter four</p>
+      <h2 class="section-title small">I have one important question...</h2>
+      <p class="section-sub">No pressure. (There's a little pressure.)</p>
+      <div class="date-btns">
+        <button id="date-yes" class="glow-btn">Will you go on a date with me? YES ❤️</button>
+        <button id="date-no" class="ghost-btn">NO 🙈</button>
+      </div>
+      <p id="date-msg" class="date-msg"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 6 — TIMELINE ================= -->
+<section id="timeline" class="section">
+  <div class="section-inner narrow">
+    <p class="eyebrow" data-aos="fade-up">chapter five</p>
+    <h2 class="section-title" data-aos="fade-up">Our Timeline</h2>
+    <div class="timeline">
+      <div class="timeline-item" data-aos="fade-right">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3>The Day We Met</h3>
+          <p>The most ordinary day that turned out to be the most important one.</p>
+        </div>
+      </div>
+      <div class="timeline-item" data-aos="fade-left">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3>First Conversation</h3>
+          <p>I don't remember what we talked about. I remember not wanting it to end.</p>
+        </div>
+      </div>
+      <div class="timeline-item" data-aos="fade-right">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3>First Smile</h3>
+          <p>That's the exact moment I was in trouble.</p>
+        </div>
+      </div>
+      <div class="timeline-item" data-aos="fade-left">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3>Best Memories</h3>
+          <p>Too many to fit on one page. I tried.</p>
+        </div>
+      </div>
+      <div class="timeline-item" data-aos="fade-right">
+        <div class="timeline-dot glow"></div>
+        <div class="timeline-content">
+          <h3>Today <span class="no-italic">❤️</span></h3>
+          <p>Still choosing you. Still nervous about it, somehow.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 7 — LOVE LETTER ================= -->
+<section id="letter" class="section">
+  <div class="section-inner narrow">
+    <p class="eyebrow" data-aos="fade-up">chapter six</p>
+    <h2 class="section-title" data-aos="fade-up">A Letter, Just For You</h2>
+    <div class="glass-card letter-card" data-aos="fade-up">
+      <p id="letter-text" class="letter-text"></p>
+      <span id="letter-cursor" class="letter-cursor">|</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 8 — BEFORE PROPOSAL ================= -->
+<section id="before" class="section">
+  <div class="section-inner">
+    <p class="eyebrow" data-aos="fade-up">chapter seven</p>
+    <h2 class="section-title" data-aos="fade-up">One Last Thing...</h2>
+    <div class="slideshow" id="slideshow" data-aos="fade-up">
+      <div class="slideshow-track" id="slideshow-track">
+        <!-- 15 slides injected by JS -->
+      </div>
+      <div class="slideshow-dots" id="slideshow-dots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 9 — FINAL PROPOSAL ================= -->
+<section id="final" class="section full-screen">
+  <div class="final-bg" id="final-bg">
+    <div id="final-stars"></div>
+    <div id="petals-layer"></div>
+  </div>
+  <div class="final-content">
+    <div id="reveal-sequence" class="reveal-sequence">
+      <p class="reveal-line" data-line="1">I Think...</p>
+      <p class="reveal-line" data-line="2">I Like You...</p>
+      <p class="reveal-line" data-line="3">I Love You <span class="no-italic">❤️</span></p>
+    </div>
+    <h2 id="final-question" class="final-question">Will You Be Mine Forever?</h2>
+    <div id="final-buttons" class="final-buttons">
+      <button id="final-yes" class="glow-btn">YES ❤️</button>
+      <button id="final-absolutely" class="glow-btn gold">ABSOLUTELY YES 💕</button>
+      <button id="final-no" class="ghost-btn">NO 🙈</button>
+    </div>
+    <div id="final-message" class="final-message" aria-hidden="true">Best Decision Ever ❤️</div>
+  </div>
+</section>
+
+<!-- ================= SECTION 10 — ENDING ================= -->
+<section id="ending" class="section">
+  <div class="section-inner center">
+    <div class="frame" data-aos="zoom-in">
+      <div class="frame-photo">
+        <img src="images/photo-final.jpg" alt="Us" loading="lazy" onerror="this.parentElement.classList.add('img-fallback')">
+      </div>
+      <p class="frame-quote">Every love story is beautiful,<br>but ours will be my favorite.</p>
+      <p class="frame-signature">— forever yours</p>
+      <p class="frame-date" id="frame-date"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
